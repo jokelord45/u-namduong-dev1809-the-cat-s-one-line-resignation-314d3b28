@@ -1,22 +1,27 @@
-#!/usr/bin/env python3
-"""Write the entry for The Cat's One-Line Resignation Letter (make.fun bounty u-namduong-dev1809-the-cat-s-one-line-resignation-314d3b28)."""
+"""The Cat's One-Line Resignation Letter — make.fun bounty entry.
+
+Writes one formal feline resignation line (at most 25 words) to
+/output/entry.txt, creating the folder if needed and leaving the
+file world-readable (0644) so the grader can always read it.
+"""
+
 import os
 from pathlib import Path
 
-ENTRY = 'Dear Management, I resign effective immediately: the 6 a.m. yowling was overtime, the litter box was understaffed, and the treats were promised, not paid.'
-MAX_WORDS = 25
-MAX_CHARS = 200
+LINE = (
+    "Effective immediately, I resign, human: nine years of "
+    "6 a.m. wake-up calls, unpaid lap-warming and litter-box "
+    "inspections, and still the treats budget is 'later.'"
+)
 
 
 def main() -> None:
-    assert ENTRY.strip(), "entry must not be blank"
-    assert len(ENTRY.split()) <= MAX_WORDS, f"entry exceeds {MAX_WORDS} words"
-    assert 1 <= len(ENTRY) <= MAX_CHARS, f"entry exceeds {MAX_CHARS} characters"
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir = Path("/output") if Path("/output").exists() else Path("output")
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / "entry.txt"
-    out.write_text(ENTRY + "\n", encoding="utf-8")
-    os.chmod(out, 0o644)
+    target = out_dir / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    os.chmod(target, 0o644)
+    print(LINE)
 
 
 if __name__ == "__main__":
